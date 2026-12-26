@@ -7,7 +7,7 @@ writing are out of scope, except where the page depends on them.
 
 ## Automated tests
 
-Last run: 26 December 2026, Windows 11, Node.js 22.23.4, Chromium 161 (Playwright 1.66.1), AI Connect 0.1.27.
+Last run: 27 December 2026, Windows 11, Node.js 22.23.4, Chromium 161 (Playwright 1.66.1), AI Connect 0.1.27.
 
 | Area | Checked | Where | Result |
 | --- | --- | --- | --- |

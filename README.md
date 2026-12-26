@@ -5,8 +5,8 @@ record results. Built on [AI Connect](https://github.com/tensorpass/aiconnect) w
 
 **Live page:** https://mohit-nagpal.github.io/qa-test-assistant/
 
-The page works without any AI account. To use the chat, sign in from the chat window with your own AI account
-(AI Wallet or OpenRouter).
+The page works without any AI account. The chat gives 3 free answers a day with no sign-in. After that, sign in
+from the chat window (TensorPass, AI Wallet or OpenRouter).
 
 ## What to try
 
@@ -48,8 +48,8 @@ need no AI account and spend no credits. They do load the SDK from its CDN.
 
 The test cases, results and one known issue are in [TEST_PLAN.md](TEST_PLAN.md).
 
-## Site key (optional)
+## Site key
 
-A free-answers and TensorPass sign-in key can be created with
-`npx @tensorpass/aiconnect site-key <your domain>`. Add it to the SDK's script tag in `index.html` as
-`data-site-key="tpk_..."`. It is a public key.
+`index.html` carries the TensorPass site key of `mohit-nagpal.github.io` in `data-site-key`. It is a public key. It
+gives a visitor with no AI account 3 free answers a day, and turns on "Sign in with TensorPass". A copy of this page
+on another domain needs its own key: `npx @tensorpass/aiconnect site-key <your domain>`.

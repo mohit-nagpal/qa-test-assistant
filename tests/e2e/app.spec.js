@@ -10,6 +10,11 @@ let errors;
 test.beforeEach(async ({ context, page }) => {
   // Only the page and the SDK's CDN are reachable.
   await context.route(/^https?:\/\/(?!127\.0\.0\.1|cdn\.jsdelivr\.net)/, (route) => route.abort());
+  // With a site key, the SDK tells TensorPass that the page loaded. The test answers that itself.
+  await context.route('https://plan.tensorpass.app/_plan/explore/seen', (route) => route.fulfill({
+    status: 204,
+    headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
+  }));
   errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
@@ -157,6 +162,8 @@ async function violations(page, { except = [] } = {}) {
 async function openChat(page) {
   await page.getByRole('button', { name: 'Open the chat' }).click();
   await expect(page.getByRole('button', { name: 'Sign in with OpenRouter' })).toBeVisible();
+  // Offered only when the page's site key is in place.
+  await expect(page.getByRole('button', { name: 'Sign in with TensorPass' })).toBeVisible();
 }
 
 test('axe finds no accessibility violation on the page', async ({ page }) => {
