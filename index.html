@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Test Case Assistant</title>
+  <meta name="description" content="Test cases for a sample shop, with an AI chat that searches, drafts and marks them.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>QA Test Case Assistant</h1>
+    <p>Test cases for a sample online shop. Ask the chat to find cases, draft new ones or record results.
+      It asks for your approval before it changes anything.</p>
+  </header>
+
+  <main>
+    <p id="summary" role="status"></p>
+
+    <form class="filters" role="search" onsubmit="return false">
+      <label>Search <input id="filter-query" type="search" autocomplete="off"></label>
+      <label>Feature <select id="filter-feature"><option value="">All</option></select></label>
+      <label>Priority <select id="filter-priority"><option value="">All</option></select></label>
+      <label>Status <select id="filter-status"><option value="">All</option></select></label>
+      <button id="reset" type="button">Restore sample data</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Test cases</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Test case</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>No test case matches these filters.</p>
+  </main>
+
+  <aiconnect-chat
+    variant="popup"
+    approval="ask"
+    heading="Test assistant"
+    intro="I can search the test cases, summarise coverage, draft new cases and record results."
+    suggestions='["Which checkout cases are high priority?", "What is not covered for login?", "Add a test for an expired coupon"]'
+    system="You help a QA engineer with the test cases of a sample online shop. Search the test cases before you answer a question about them or add one. Never invent a test result: record a status only when the user reports it. Keep answers short."
+  ></aiconnect-chat>
+
+  <!-- app.js sets the chat's tools, so it comes before the SDK. -->
+  <script type="module" src="js/app.js"></script>
+  <!-- AI Connect, at a fixed version so test results can be repeated. Add data-site-key="tpk_..." here (see README). -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js"
+    defer></script>
+</body>
+</html>
